@@ -7,11 +7,10 @@ const __dirname = path.dirname(__filename);
 
 export function viteAssets() {
   const isDev = process.env.NODE_ENV !== 'production';
-  const viteDevServer = (
-    process.env.VITE_DEV_SERVER ||
-    'https://symmetrical-pancake-wv94vrrv9r3v97x-5173.app.github.dev'
-  ).replace(/\/$/, '');
-
+ const viteDevServer = (
+  process.env.VITE_DEV_SERVER ||
+  'http://localhost:5173'
+).replace(/\/$/, '');
   if (isDev) {
     return `
     <script type="module" src="${viteDevServer}/@vite/client"></script>
