@@ -29,6 +29,7 @@ export default defineConfig({
         port: 5173,
         //Rigidez del puerto, para que no se cambie automaticamente si esta ocupado
         strictPort: true,},
+        cors : true,
 // Configurando el build
 build: { 
     // Directorio de salida del javaScript para produccion 

@@ -1,21 +1,16 @@
 @import "tailwindcss";
-/*
-linea que informa a tailwind donde estan las vistas de neustra app
-*/
 @source "../../server/views/**/*.hbs";
+@plugin "daisyui";
 
-/* lineas que informan a tailwind donde estan los archivos de estilos de nuestra app
-
-body {
-    padding: 50px;
-    font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-
-}
-h1{
-    color: #9909a9      
-}
-*/
-
-p{margin-top: 20px;
+@plugin "daisyui/theme" {
+  name: "dwssr";
+  default: true;
+  color-scheme: light;
+  --color-primary: #4ade80;
+  --color-primary-content: #052e16;
+  --color-accent: #16a34a;
 }
 
+p {
+  margin-top: 20px;
+}
