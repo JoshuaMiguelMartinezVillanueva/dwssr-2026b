@@ -5,15 +5,14 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import { fileURLToPath } from 'node:url';
 
-// Importando la configuración de winston logger
-import { homeRouter, diagRouter } from '#routes/index.js';
-import usersRouter from '#routes/users.js';
-import logger from './lib/winston.js';
-
 // Importando el template engine de Handlebars y la configuración
 import configureHandlebars from './lib/handlebars.js';
 
+// Importando la configuración de winston logger
+import logger from './lib/winston.js';
+
 // Import de dependencias relativas del proyecto (con alias)
+import { addRoutes } from "./routes/index.js";// Import de dependencias relativas del proyecto (con alias)
 
 // Creando las variables para __filename y __dirname en ES Modules
 const __filename = fileURLToPath(import.meta.url);
@@ -48,18 +47,14 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Registrando rutas 
 logger.debug("🛣️ Registrando rutas");
-app.use('/', homeRouter);
-//Se enruta si solo estamos en modo desarrollo 
-if(process.env.NODE.ENV !== 'production'){
-app.use('/', diagRouter);
-}
-app.use('/users', usersRouter);
+addRoutes(app);
 
 
 // Catch 404 and forward to error handler
 app.use((req, res, next) => {
   next(createError(404));
 });
+
 
 // Error handler
 app.use((err, req, res, _next) => {

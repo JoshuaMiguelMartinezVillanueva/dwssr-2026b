@@ -12,6 +12,6 @@
     "editor.minimap.enabled": true,
   "editor.insertSpaces": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always"
+    "source.fixAll.eslint": "never"
   }
 }
