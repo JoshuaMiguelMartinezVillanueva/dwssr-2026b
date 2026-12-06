@@ -58,9 +58,9 @@ export default defineConfig([
       'import-x/extensions': ['error', 'ignorePackages'],
       'import-x/no-unresolved': ['error', { ignore: ['^#'] }],
       'import-x/no-extraneous-dependencies': [
-        'error',
-        { devDependencies: [] },
-      ],
+  'error',
+  { devDependencies: ['**/*.test.js'] },
+],
     },
   },
   // Siempre al final: desactiva reglas que chocan con Prettier
